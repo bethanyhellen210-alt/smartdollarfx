@@ -5,6 +5,9 @@ import { prisma } from "@/lib/prisma";
 import { verifyPassword } from "@/lib/password";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  // Auth.js v5 reads AUTH_SECRET from the runtime environment.
+  // Keep the explicit mapping so deployments using this config are unambiguous.
+  secret: process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET,
   providers: [
     Credentials({
       name: "credentials",
